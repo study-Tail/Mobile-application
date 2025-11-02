@@ -1,0 +1,41 @@
+{
+  "app": {
+    "signingConfigs": [
+//      {
+//        "name": "default",
+//        "type": "HarmonyOS",
+//        "material": {
+//          "certpath": "C:\\Users\\new\\.ohos\\config\\auto_debug_Cars_com.example.cars_2850086000454654654.cer",
+//          "storePassword": "0000001A12B1759102089C10D83E240A55647263D0C6791E26089AC9B9ADCE02901B10713B6944F6D23E",
+//          "keyAlias": "debugKey",
+//          "keyPassword": "0000001A8DA631A6405A35C699AF97371FD6F417CF5E7D087BBEC869632262F41BE64572ED6AAD4A1668",
+//          "profile": "C:\\Users\\new\\.ohos\\config\\auto_debug_Cars_com.example.cars_2850086000454654654.p7b",
+//          "signAlg": "SHA256withECDSA",
+//          "storeFile": "C:\\Users\\new\\.ohos\\config\\auto_debug_Cars_com.example.cars_2850086000454654654.p12"
+//        }
+//      }
+    ],
+    "compileSdkVersion": 9,
+    "compatibleSdkVersion": 9,
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
