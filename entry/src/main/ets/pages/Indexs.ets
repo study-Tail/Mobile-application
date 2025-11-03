@@ -1,35 +1,32 @@
 import http from '@ohos.net.http';
 import promptAction from '@ohos.promptAction';
-class j{
+class j {
   token:string = '';
   stations: any | null = null
+
   async go(){
-    await this.getToken()
+    this.token = (await this.getToken()).result["token"]
     this.stations = (await this.q()).result
   }
+
   getToken(){
     const my = http.createHttp()
+
+    const header = { "Content-Type":"application/json" }
+    const extraData = { username:"16618792645", password:"123456" }
+
     return my.request("http://124.93.196.45:10001/dev-api/login",{
-      method:http.RequestMethod.POST,
-      header:{
-        "Content-Type":"application/json"
-      },
-      expectDataType:http.HttpDataType.OBJECT,
-      extraData:{
-        username:"16618792645",
-        password:"123456"
-      }
-    }).then((a)=>{
-      this.token = a.result["token"]
+      method:http.RequestMethod.POST,header,extraData
     })
   }
+  
   q(){
     const my =http.createHttp()
+
+    const header = {"Authorization":"Bearer "+this.token}
+
     return my.request("http://124.93.196.45:10001/dev-api/bs-home-charging-station/homestation/list",{
-      method:http.RequestMethod.GET,
-      header:{
-        "Authorization":"Bearer "+this.token
-      }
+      method:http.RequestMethod.GET,header
     })
   }
 }
@@ -49,9 +46,7 @@ struct Index {
   @State changeTimer:number= -1;
 
   aboutToAppear(){
-    j2.go().then(()=>{
-      this.stations = JSON.parse(j2.stations)
-    })
+    j2.go().then( _ => { this.stations = JSON.parse(j2.stations) })
 
     if (this.changeTimer !== -1) {
       clearInterval(this.changeTimer);
